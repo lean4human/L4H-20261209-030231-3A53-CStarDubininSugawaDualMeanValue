@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-030231-3A53-CStarDubininSugawaDualMeanValue",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ be a commutative complex $C^*$-algebra, let $n\\ge 2$, and let $a_1,\\ldots,a_n\\in A$. Set $P(t)=\\prod_{i=1}^{n}(t-a_i)$ for $t\\in A$. For every $z\\in A$ with $P'(z)\\ne 0$, does there exist $w\\in A$ with $P'(w)=0$ such that\n\n$$\n\\frac{\\lVert P'(z)\\rVert}{n}\\le \\frac{\\lVert P(z)-P(w)\\rVert}{\\lVert z-w\\rVert}.\n$$",
+          "title": "C*-Algebraic Dubinin–Sugawa Dual Mean Value Conjecture",
+          "value": "The conjecture asks whether the scalar degree-dependent lower bound for a critical secant slope extends to the C*-algebra norm, which combines values across coordinates."
+        },
+        "zh": {
+          "statement": "设 $A$ 为交换复 $C^*$ 代数，$n\\ge 2$，且 $a_1,\\ldots,a_n\\in A$。对 $t\\in A$ 定义 $P(t)=\\prod_{i=1}^{n}(t-a_i)$。对于每个满足 $P'(z)\\ne 0$ 的 $z\\in A$，是否存在满足 $P'(w)=0$ 的 $w\\in A$，使得\n\n$$\n\\frac{\\lVert P'(z)\\rVert}{n}\\le \\frac{\\lVert P(z)-P(w)\\rVert}{\\lVert z-w\\rVert}.\n$$",
+          "title": "C* 代数上的杜比宁–菅川对偶中值猜想",
+          "value": "本题考察复数情形中依次数而定的临界点割线斜率下界，能否推广到由各坐标共同决定的 C* 代数范数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "K. Mahesh Krishna"
+        ],
+        "locator": "arXiv:2206.08154v1, Section 3, p. 7, Conjecture 3.1. Section 2, pp. 4–5, specifies the derivative and criticality.",
+        "path": "README.md",
+        "prior_credit": "Dubinin and Sugawa posed the scalar conjecture over the complex numbers in 2009. Krishna proposed the commutative C*-algebra norm inequality and established degree two in Theorem 3.3. The cited TrureTuring declaration gives a degree-three refutation in the unital algebra of pairs of complex numbers with the supremum norm.",
+        "revision": "0fd17102c02174ac5a0193cb92df6589d41ee9aa",
+        "sha256": "11fdd6508ea6c7bba78e9d95994492753fbec7f86b6e86f4856b87d94f1655d0"
+      },
+      "state": "preparing",
+      "target_digest": "313ee4a1a6c53e876fa202929179d93073e0bedab2b3534cc93dce4de270de49"
+    }
+  }
 }
