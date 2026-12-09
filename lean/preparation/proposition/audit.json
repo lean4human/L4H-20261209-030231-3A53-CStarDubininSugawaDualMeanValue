@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree two is included. The manuscript explicitly includes nonunital algebras and identifies Type 0.",
+      "clause": "algebra-degree-and-roots",
+      "conclusion": "The implication and existential conclusion are inside all these universal quantifiers.",
+      "definitions": "Fin n indexes roots from zero. Mathlib supplies the algebra and its norm.",
+      "dependencies": "The frozen target imports Mathlib's C*-algebra classes and Finset big operators. It defines the product and derivative directly.",
+      "hypotheses": "Commutativity and the complex C*-structure are explicit. No distinctness premise is present.",
+      "nonvacuity": "The complex numbers and their product both instantiate this carrier.",
+      "quantifiers": "All displayed algebras, all degrees at least two, all n-tuples of roots, and all z in the same algebra.",
+      "scope_and_credit": "Krishna posed the C*-algebraic norm bound in 2022. Dubinin and Sugawa posed the scalar antecedent in 2009 (doi:10.3792/pjaa.85.135). Theorem 3.3 establishes the degree-two case by the midpoint identity. The pinned TrureTuring result refutes the unrestricted degree bound using a cubic over the product of two complex fields.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero value assigned to the empty list is unused. The list records multiplicity.",
+      "clause": "factored-polynomial",
+      "conclusion": "The same polynomial occurs at both points of the secant.",
+      "definitions": "List.ofFn lists all factors z − a i, and factorProd multiplies them in list order.",
+      "dependencies": "The frozen target imports Mathlib's C*-algebra classes and Finset big operators. It defines the product and derivative directly.",
+      "hypotheses": "The degree hypothesis gives a nonempty list of n factors.",
+      "nonvacuity": "For roots 0 and 2 in ℂ the product is t(t − 2).",
+      "quantifiers": "The polynomial is evaluated at any point of A for the chosen n-tuple.",
+      "scope_and_credit": "Krishna posed the C*-algebraic norm bound in 2022. Dubinin and Sugawa posed the scalar antecedent in 2009 (doi:10.3792/pjaa.85.135). Theorem 3.3 establishes the degree-two case by the midpoint identity. The pinned TrureTuring result refutes the unrestricted degree bound using a cubic over the product of two complex fields.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 each factor list is a singleton. Equal roots still contribute distinct summands.",
+      "clause": "omitted-factor-derivative",
+      "conclusion": "This evaluation supplies both criticality tests and the norm on the left.",
+      "definitions": "List.eraseIdx removes one position and preserves order. Finset.sum adds all n products.",
+      "dependencies": "The frozen target imports Mathlib's C*-algebra classes and Finset big operators. It defines the product and derivative directly.",
+      "hypotheses": "The degree hypothesis gives each derivative product n − 1 factors.",
+      "nonvacuity": "The degree-two example has derivative 2t − 2.",
+      "quantifiers": "The sum runs once over each index j in Fin n.",
+      "scope_and_credit": "Krishna posed the C*-algebraic norm bound in 2022. Dubinin and Sugawa posed the scalar antecedent in 2009 (doi:10.3792/pjaa.85.135). Theorem 3.3 establishes the degree-two case by the midpoint identity. The pinned TrureTuring result refutes the unrestricted degree bound using a cubic over the product of two complex fields.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two derivative conditions force w ≠ z.",
+      "clause": "critical-point",
+      "conclusion": "The existential witness has derivative zero and must also meet the secant inequality.",
+      "definitions": "Section 2 explains the noncritical condition as P'(z) ≠ 0.",
+      "dependencies": "The frozen target imports Mathlib's C*-algebra classes and Finset big operators. It defines the product and derivative directly.",
+      "hypotheses": "The antecedent uses the derivative of the chosen factored polynomial at z.",
+      "nonvacuity": "For roots 0 and 2 in ℂ, zero is noncritical and the witness is 1.",
+      "quantifiers": "Every noncritical z requires a witness w in its own algebra.",
+      "scope_and_credit": "Krishna posed the C*-algebraic norm bound in 2022. Dubinin and Sugawa posed the scalar antecedent in 2009 (doi:10.3792/pjaa.85.135). Theorem 3.3 establishes the degree-two case by the midpoint identity. The pinned TrureTuring result refutes the unrestricted degree bound using a cubic over the product of two complex fields.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In degree two the two ratios agree at the midpoint by commutativity and the C*-norm on a square.",
+      "clause": "norm-lower-bound",
+      "conclusion": "The lower bound is the derivative norm divided by n. The right side is the norm difference quotient.",
+      "definitions": "Lean uses the algebra norms and real division. The source identifies n with the polynomial degree.",
+      "dependencies": "The frozen target imports Mathlib's C*-algebra classes and Finset big operators. It defines the product and derivative directly.",
+      "hypotheses": "Since n ≥ 2 and z ≠ w, both denominators are positive.",
+      "nonvacuity": "For the pinned cubic the left side is 3 and the only two candidate right sides are 8/3 and 9/8.",
+      "quantifiers": "The inequality is evaluated at the same witness w whose derivative vanishes.",
+      "scope_and_credit": "Krishna posed the C*-algebraic norm bound in 2022. Dubinin and Sugawa posed the scalar antecedent in 2009 (doi:10.3792/pjaa.85.135). Theorem 3.3 establishes the degree-two case by the midpoint identity. The pinned TrureTuring result refutes the unrestricted degree bound using a cubic over the product of two complex fields.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a01fa6b93cdb2c01f1db506071455dd5651cc41d6a10e10be460e80f855dbb42",
+  "repository": "lean4human/L4H-20261209-030231-3A53-CStarDubininSugawaDualMeanValue",
+  "reviewer_operation": "site-review-Kj489iCMXqR7TDsx48MLCTe5EnsUuZGTwV7a99SzC4o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked K. Mahesh Krishna, arXiv:2206.08154v1, §3, p. 7, Conjecture 3.1, the derivative on p. 4, the criticality gloss on pp. 4–5, and the adjacent Conjecture 3.2 and Theorem 3.3 on p. 7. The five clauses cover the algebra, degree, all roots, the factored polynomial, the omitted-factor derivative, both criticality tests and the full norm inequality for a single witness. Both translations were checked against the frozen files. The same Conjecture 3.1 appears on journal p. 45 (2026). https://arxiv.org/html/2206.08154v1#S3.Thmtheorem1",
+  "source_digest": "11fdd6508ea6c7bba78e9d95994492753fbec7f86b6e86f4856b87d94f1655d0",
+  "target_id": "proposition"
+}
