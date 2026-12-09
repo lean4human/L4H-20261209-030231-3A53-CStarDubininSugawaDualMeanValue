@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be a commutative complex $C^*$-algebra, let $n\\ge 2$, and let $a_1,\\ldots,a_n\\in A$.",
+      "id": "algebra-degree-and-roots",
+      "lean_fragment": "∀ (A : Type) [NonUnitalCommCStarAlgebra A] (n : ℕ), 2 ≤ n →\n    ∀ (a : Fin n → A) (z : A),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $P(t)=\\prod_{i=1}^{n}(t-a_i)$ for $t\\in A$.",
+      "id": "factored-polynomial",
+      "lean_fragment": "KrishnaDualMeanValue.factorProd (List.ofFn fun i => z - a i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The derivative is the sum of the products obtained by omitting one factor at a time.",
+      "id": "omitted-factor-derivative",
+      "lean_fragment": "∑ j : Fin n, KrishnaDualMeanValue.factorProd ((List.ofFn fun i => z - a i).eraseIdx j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $z\\in A$ with $P'(z)\\ne 0$, does there exist $w\\in A$ with $P'(w)=0$",
+      "id": "critical-point",
+      "lean_fragment": "KrishnaDualMeanValue.deriv a z ≠ 0 →\n      ∃ w : A, KrishnaDualMeanValue.deriv a w = 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{\\lVert P'(z)\\rVert}{n}\\le \\frac{\\lVert P(z)-P(w)\\rVert}{\\lVert z-w\\rVert}",
+      "id": "norm-lower-bound",
+      "lean_fragment": "‖KrishnaDualMeanValue.deriv a z‖ / (n : ℝ) ≤\n          ‖KrishnaDualMeanValue.poly a z - KrishnaDualMeanValue.poly a w‖ / ‖z - w‖",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0fd17102c02174ac5a0193cb92df6589d41ee9aa",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture 3.1 asks whether that bound extends to the norm of a commutative complex C*-algebra. Theorem 3.3 settles the quadratic case.",
+      "credit": "Krishna posed the C*-algebraic norm bound in 2022. Dubinin and Sugawa posed the scalar antecedent in 2009 (doi:10.3792/pjaa.85.135). Theorem 3.3 establishes the degree-two case by the midpoint identity. The pinned TrureTuring result refutes the unrestricted degree bound using a cubic over the product of two complex fields.",
+      "motivation": "The scalar dual mean value conjecture asks for a degree-dependent lower bound on a secant slope to a critical point.",
+      "statement": "Let $A$ be a commutative complex $C^*$-algebra, let $n\\ge 2$, and let $a_1,\\ldots,a_n\\in A$. Set $P(t)=\\prod_{i=1}^{n}(t-a_i)$ for $t\\in A$. For every $z\\in A$ with $P'(z)\\ne 0$, does there exist $w\\in A$ with $P'(w)=0$ such that\n\n$$\n\\frac{\\lVert P'(z)\\rVert}{n}\\le \\frac{\\lVert P(z)-P(w)\\rVert}{\\lVert z-w\\rVert}.\n$$",
+      "title": "C*-Algebraic Dubinin–Sugawa Dual Mean Value Conjecture"
+    },
+    "zh": {
+      "contribution": "猜想 3.1 询问该下界能否推广到交换复 C* 代数的范数。定理 3.3 证明了二次情形。",
+      "credit": "K. Mahesh Krishna 于 2022 年提出 C* 代数范数猜想并证明二次情形。Vladimir Dubinin 与 Toshiyuki Sugawa 于 2009 年提出标量猜想。固定版本的 TrureTuring 形式化给出复数对代数上的三次否证。",
+      "motivation": "标量对偶中值猜想要求通向某个临界点的割线斜率满足一个依赖次数的下界。",
+      "statement": "设 $A$ 为交换复 $C^*$ 代数，$n\\ge 2$，且 $a_1,\\ldots,a_n\\in A$。对 $t\\in A$ 定义 $P(t)=\\prod_{i=1}^{n}(t-a_i)$。对于每个满足 $P'(z)\\ne 0$ 的 $z\\in A$，是否存在满足 $P'(w)=0$ 的 $w\\in A$，使得\n\n$$\n\\frac{\\lVert P'(z)\\rVert}{n}\\le \\frac{\\lVert P(z)-P(w)\\rVert}{\\lVert z-w\\rVert}.\n$$",
+      "title": "C* 代数上的杜比宁–菅川对偶中值猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-030231-3A53-CStarDubininSugawaDualMeanValue",
+  "review_scope": {
+    "boundary_cases": "At n = 2 the derivative products have one factor. The midpoint of the two roots is the unique critical point, and the norm bound is an equality. For any n ≥ 2 the criticality conditions give w ≠ z and a positive distance denominator.",
+    "correspondence": {
+      "conclusion": "One w in A must satisfy both P'(w) = 0 and the displayed lower bound with factor 1/n on the norm of P'(z).",
+      "correspondence": "The two entries of the conjunction share the same existential w. The source writes deg(P) = n. Lean casts n to ℝ and compares the two quotients in ℝ.",
+      "definitions": "List.ofFn lists the n ordered factors. The derivative sums n products, each with exactly the factor at the chosen index removed, as defined on p. 4.",
+      "hypotheses": "The algebra is a commutative complex C*-algebra, n is at least two, the roots are arbitrary with repetitions allowed, and the input z satisfies P'(z) ≠ 0.",
+      "reviewer": "site-review-Kj489iCMXqR7TDsx48MLCTe5EnsUuZGTwV7a99SzC4o",
+      "scope": "The proposition is the norm inequality of Conjecture 3.1. Conjecture 3.2 asks a separate C*-order inequality. The frozen assumptions disclose the Type 0 carrier convention.",
+      "source_statement": "K. Mahesh Krishna, arXiv:2206.08154v1, §3, p. 7, Conjecture 3.1. https://arxiv.org/html/2206.08154v1#S3.Thmtheorem1"
+    },
+    "dependencies": "The frozen target imports Mathlib's C*-algebra classes and Finset big operators. It defines the product and derivative directly.",
+    "domains": "NonUnitalCommCStarAlgebra expresses the commutative complex C*-algebra structure and includes unital examples. The products involved are nonempty.",
+    "nonvacuity": "For A = ℂ and roots 0 and 2, z = 0 is noncritical and w = 1 attains equality. In ℂ × ℂ the pinned cubic has nonzero derivative at (0, 0) and two critical points.",
+    "preparer": "site-publication-0fd17102c02174ac5a0193cb92df6589d41ee9aa",
+    "reviewer": "site-review-Kj489iCMXqR7TDsx48MLCTe5EnsUuZGTwV7a99SzC4o",
+    "source_sha256": "11fdd6508ea6c7bba78e9d95994492753fbec7f86b6e86f4856b87d94f1655d0",
+    "target_digest": "313ee4a1a6c53e876fa202929179d93073e0bedab2b3534cc93dce4de270de49"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "K. Mahesh Krishna"
+    ],
+    "locator": "arXiv:2206.08154v1, Section 3, p. 7, Conjecture 3.1. Section 2, pp. 4–5, specifies the derivative and criticality.",
+    "path": "README.md",
+    "prior_credit": "Dubinin and Sugawa posed the scalar conjecture over the complex numbers in 2009. Krishna proposed the commutative C*-algebra norm inequality and established degree two in Theorem 3.3. The cited TrureTuring declaration gives a degree-three refutation in the unital algebra of pairs of complex numbers with the supremum norm.",
+    "revision": "0fd17102c02174ac5a0193cb92df6589d41ee9aa",
+    "sha256": "11fdd6508ea6c7bba78e9d95994492753fbec7f86b6e86f4856b87d94f1655d0"
+  },
+  "source_digest": "11fdd6508ea6c7bba78e9d95994492753fbec7f86b6e86f4856b87d94f1655d0",
+  "sources": {
+    "README.md": {
+      "sha256": "11fdd6508ea6c7bba78e9d95994492753fbec7f86b6e86f4856b87d94f1655d0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.CStarAlgebra.Classes\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\nopen scoped BigOperators\n\n/-- Product of a nonempty list of factors, with zero as the unused empty-list value. -/\ndef KrishnaDualMeanValue.factorProd {A : Type*} [Mul A] [Zero A] : List A → A\n  | [] => 0\n  | [x] => x\n  | x :: tail@(_ :: _) => x * KrishnaDualMeanValue.factorProd tail\n\ndef KrishnaDualMeanValue.poly {A : Type*} [NonUnitalCommRing A] {n : ℕ}\n    (a : Fin n → A) (z : A) : A :=\n  KrishnaDualMeanValue.factorProd (List.ofFn fun i => z - a i)\n\ndef KrishnaDualMeanValue.deriv {A : Type*} [NonUnitalCommRing A] {n : ℕ}\n    (a : Fin n → A) (z : A) : A :=\n  ∑ j : Fin n, KrishnaDualMeanValue.factorProd ((List.ofFn fun i => z - a i).eraseIdx j)\n\n/-- Krishna, arXiv:2206.08154v1, Conjecture 3.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (A : Type) [NonUnitalCommCStarAlgebra A] (n : ℕ), 2 ≤ n →\n    ∀ (a : Fin n → A) (z : A), KrishnaDualMeanValue.deriv a z ≠ 0 →\n      ∃ w : A, KrishnaDualMeanValue.deriv a w = 0 ∧\n        ‖KrishnaDualMeanValue.deriv a z‖ / (n : ℝ) ≤\n          ‖KrishnaDualMeanValue.poly a z - KrishnaDualMeanValue.poly a w‖ / ‖z - w‖\n",
+    "state": "preparing",
+    "target_digest": "313ee4a1a6c53e876fa202929179d93073e0bedab2b3534cc93dce4de270de49"
+  },
+  "target_id": "proposition"
+}
